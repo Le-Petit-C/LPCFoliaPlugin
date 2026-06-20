@@ -1,0 +1,8 @@
+name: FoliaPluginTemplate
+version: '0.1.0'
+main: com.example.folia.FoliaPluginTemplate
+description: A minimal Folia plugin template (Java).
+author: Author
+website: http://example.com/
+api-version: '1.21.4'
+folia-supported: true

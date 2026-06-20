@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'xyz.jpenilla.run-paper' version '2.3.0'
+    id 'io.github.goooler.shadow' version '8.1.7'
+}
+
+group = project.maven_group
+version = project.plugin_version
+
+base {
+    archivesName = project.archives_base_name
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'PaperMC'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    compileOnly "dev.folia:folia-api:${project.folia_api_version}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${project.junit_version}"
+}
+
+test {
+    useJUnitPlatform()
+}
+
+runServer {
+    minecraftVersion project.minecraft_version
+}
+
+runPaper.folia.registerTask()
+
+compileJava {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+shadowJar {
+    mergeServiceFiles()
+}
