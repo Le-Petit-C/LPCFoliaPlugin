@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'xyz.jpenilla.run-paper' version '2.3.0'
+    id 'xyz.jpenilla.run-paper' version '3.0.2'
     id 'io.github.goooler.shadow' version '8.1.7'
 }
 
@@ -42,7 +42,13 @@ runPaper.folia.registerTask()
 
 compileJava {
     options.encoding = 'UTF-8'
-    options.release = 21
+    options.release = 25
+}
+
+processResources {
+    filesMatching('plugin.yml') {
+        expand(project.properties)
+    }
 }
 
 shadowJar {

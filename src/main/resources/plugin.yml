@@ -1,8 +1,8 @@
-name: FoliaPluginTemplate
-version: '0.1.0'
-main: com.example.folia.FoliaPluginTemplate
-description: A minimal Folia plugin template (Java).
-author: Author
-website: http://example.com/
-api-version: '1.21.4'
+name: ${plugin_name}
+version: '${plugin_version}'
+main: lpcSimpMCPlugin.LPCSimpMCPluginMain
+description: ${plugin_description}
+author: ${plugin_author}
+website: ${plugin_website}
+api-version: '${minecraft_version}'
 folia-supported: true

@@ -1,14 +1,6 @@
-package com.example.folia;
+package lpcSimpMCPlugin;
 
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.util.concurrent.TimeUnit;
 
 /**
  * A minimal Folia-compatible plugin template written in pure Java.
@@ -23,49 +15,51 @@ import java.util.concurrent.TimeUnit;
  *   <li>{@code Entity#teleport} is removed — use {@code teleportAsync} instead.</li>
  * </ul>
  */
-public final class FoliaPluginTemplate extends JavaPlugin implements Listener {
+public final class LPCSimpMCPluginMain extends JavaPlugin {
+
+    public static final String PluginId = "LPCSimpMCPlugin";
 
     @Override
     public void onLoad() {
-        getLogger().info("FoliaPluginTemplate has been loaded.");
+        getLogger().info(PluginId + " has been loaded.");
     }
 
     @Override
     public void onEnable() {
-        getLogger().info("FoliaPluginTemplate has been enabled.");
+        getLogger().info(PluginId + " has been enabled.");
 
         // Register events
-        getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(new AnvilModifies(), this);
 
         // Example: schedule a repeating task on the global region
-        Bukkit.getGlobalRegionScheduler().runAtFixedRate(
+        /* Bukkit.getGlobalRegionScheduler().runAtFixedRate(
                 this,
                 task -> getLogger().info("Global tick from FoliaPluginTemplate!"),
                 1L,  // initial delay (ticks)
                 20L  // period (ticks) — every second
-        );
+        );*/
 
         // Example: run an async task
-        Bukkit.getAsyncScheduler().runDelayed(
+        /* Bukkit.getAsyncScheduler().runDelayed(
                 this,
                 task -> getLogger().info("Async task executed after 2 seconds."),
                 2L,
                 TimeUnit.SECONDS
-        );
+        );*/
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("FoliaPluginTemplate has been disabled.");
+        getLogger().info(PluginId + " has been disabled.");
     }
 
-    /**
+    /*
      * Demonstrates region-aware scheduling when a player joins.
      * The task runs on the region that owns the player entity.
      */
-    @EventHandler
+    /*@EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
-        Player player = event.getPlayer();
+        // Player player = event.getPlayer();
 
         // Schedule on the entity's owning region (safe for entity/world operations)
         player.getScheduler().runDelayed(
@@ -87,5 +81,5 @@ public final class FoliaPluginTemplate extends JavaPlugin implements Listener {
                 player.getLocation(),
                 task -> getLogger().info("Region-scheduled task for " + player.getName())
         );
-    }
+    }*/
 }
