@@ -9,6 +9,7 @@ plugin:
   lang-set-player: "(But why would you set the console language in-game?)"
   reload-usage: "Usage: /lpc reload"
   unknown-subcommand: "Unknown sub-command: %s"
+  no-permission: "You do not have permission to use this command."
 rule-manager:
   load-mismatch: "No rule matched \"%s\". The plugin may be outdated or this rule has been removed.\nSkipping this rule but keeping its config value."
   fail-save: "Failed to save rules.yml"

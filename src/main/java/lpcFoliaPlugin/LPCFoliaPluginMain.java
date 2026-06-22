@@ -48,6 +48,10 @@ public final class LPCFoliaPluginMain extends JavaPlugin implements CommandExecu
 
     @Override public boolean onCommand(@NonNull CommandSender sender, @NonNull Command command,
                                        @NonNull String label, String @NonNull [] args) {
+        if (!sender.hasPermission("lpc.command")) {
+            sender.sendMessage(localization.getComponent(sender, "plugin.no-permission").color(NamedTextColor.DARK_RED));
+            return true;
+        }
         if (args.length == 0) {
             sender.sendMessage(Component.text(PluginId + " v" + getPluginMeta().getVersion()).color(NamedTextColor.YELLOW));
             return false;

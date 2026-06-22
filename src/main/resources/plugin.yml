@@ -13,3 +13,5 @@ commands:
       /lpc lang <value>
       /lpc reload
       /lpc rule <key> <value>
+    permission: lpc.command
+    permission-message: You do not have permission to use this command.

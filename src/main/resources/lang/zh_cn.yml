@@ -9,6 +9,7 @@ plugin:
   lang-set-player: "(但是你为什么要在游戏内设置控制台语言？)"
   reload-usage: "用法：/lpc reload"
   unknown-subcommand: "未知子命令:%s"
+  no-permission: "你没有权限使用此命令。"
 rule-manager:
   load-mismatch: "未找到匹配\"%s\"的规则，可能是当前插件版本较旧，或者此规则已失效\n跳过此规则加载但保留此规则配置"
   fail-save: "保存rule.yml失败"
