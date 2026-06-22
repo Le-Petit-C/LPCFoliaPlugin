@@ -1,6 +1,8 @@
-package lpcSimpMCPlugin;
+package lpcFoliaPlugin;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
+import lpcFoliaPlugin.rule.BooleanRule;
+import lpcFoliaPlugin.rule.RuleManager;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -14,14 +16,18 @@ import org.bukkit.inventory.view.AnvilView;
 import org.jspecify.annotations.Nullable;
 
 public class AnvilModifies implements Listener {
+    private final BooleanRule removeRepairCost = new BooleanRule("removeRepairCost", false);
+    private final BooleanRule removeTooExpensive = new BooleanRule("removeTooExpensive", false);
 
-    public AnvilModifies() {}
+    public AnvilModifies(RuleManager ruleManager) {
+        ruleManager.registerRules(removeRepairCost, removeTooExpensive);
+    }
 
     // ---- Remove cost limit on anvil open ----
     @EventHandler(priority = EventPriority.LOWEST)
     public void onInventoryOpen(InventoryOpenEvent event) {
 		//noinspection UnstableApiUsage
-        if (event.getView() instanceof AnvilView view) {
+        if (removeTooExpensive.getValue() && event.getView() instanceof AnvilView view) {
 			//noinspection UnstableApiUsage
             view.setMaximumRepairCost(Integer.MAX_VALUE);
         }
@@ -30,18 +36,18 @@ public class AnvilModifies implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPrepareAnvil(PrepareAnvilEvent event) {
         // Strip repair_cost from the result
-		stripRepairCost(event.getResult());
+        if (removeRepairCost.getValue()) stripRepairCost(event.getResult());
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onInventoryClick(InventoryClickEvent event) {
-        if (event.getInventory() instanceof AnvilInventory inv)
+        if (removeRepairCost.getValue() && event.getInventory() instanceof AnvilInventory inv)
             sanitizeInputSlots(inv);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onInventoryDrag(InventoryDragEvent event) {
-        if (event.getInventory() instanceof AnvilInventory inv)
+        if (removeRepairCost.getValue() && event.getInventory() instanceof AnvilInventory inv)
             sanitizeInputSlots(inv);
     }
 
