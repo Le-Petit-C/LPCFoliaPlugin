@@ -33,3 +33,4 @@ rule-manager:
 rule:
   remove-repair-cost: "移除铁砧惩罚"
   remove-too-expensive: "移除过于昂贵"
+  item-ticks-age-in-lazy-chunks: "使弱加载区块中的物品计算消失"

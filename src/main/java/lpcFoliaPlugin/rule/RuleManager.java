@@ -134,7 +134,7 @@ public final class RuleManager {
                         if (rule.setValueFromString(subArgs[1])) {
                             MessageUtils.broadcastEx(plugin, sender, (localization, locale, isExecutor)->{
                                 Component body = localization.formatComponent(locale, "rule-manager.rule-current-value", rule.getName(), rule.getStringValue());
-                                if(isExecutor) return body.append(
+                                if(isExecutor) return body.appendSpace().append(
                                     Component.text(localization.get(sender, "rule-manager.change-permanently"), NamedTextColor.AQUA)
                                     .clickEvent(ClickEvent.suggestCommand("/lpc rule setDefault " + rule.getName() + " " + rule.getStringValue()))
                                     .hoverEvent(HoverEvent.showText(Component.text(localization.get(sender, "rule-manager.change-permanently-hover"))))

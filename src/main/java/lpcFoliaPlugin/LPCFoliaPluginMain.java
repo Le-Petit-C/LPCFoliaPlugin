@@ -10,6 +10,8 @@ import org.bukkit.command.*;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.NonNull;
+import rules.AnvilModifies;
+import rules.ItemCleaning;
 
 import java.util.Arrays;
 import java.util.List;
@@ -23,6 +25,7 @@ public final class LPCFoliaPluginMain extends JavaPlugin implements CommandExecu
     private final Localization localization = new Localization(this, "lang", consoleLocale::getConfigValue);
     private final RuleManager ruleManager = new RuleManager(this, localization);
     private final AnvilModifies anvilModifies = new AnvilModifies(ruleManager);
+    private final ItemCleaning itemCleaning = new ItemCleaning(ruleManager, this);
 
     @Override public void onLoad() {
         getLogger().info(PluginId + " has been loaded.");

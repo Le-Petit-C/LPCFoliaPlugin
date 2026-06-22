@@ -33,3 +33,4 @@ rule-manager:
 rule:
   remove-repair-cost: "Remove repair cost"
   remove-too-expensive: "Remove Too Expensive"
+  item-ticks-age-in-lazy-chunks: "Age items in lazy chunks"

@@ -1,4 +1,4 @@
-package lpcFoliaPlugin;
+package rules;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import lpcFoliaPlugin.rule.BooleanRule;

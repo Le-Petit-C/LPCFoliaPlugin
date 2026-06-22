@@ -28,7 +28,7 @@ public final class MessageUtils {
     public static void broadcastEx(JavaPlugin plugin, @NotNull CommandSender executor, ComponentGenerator componentGenerator, Localization localization, NamedTextColor executorPrefixColor) {
         broadcast(plugin, executor, (loc, locale, isExecutor)->{
             Component main = componentGenerator.generate(loc, locale, isExecutor);
-            if(isExecutor) return Component.text("[" + executor.getName() + "]: ", executorPrefixColor).append(main);
+            if(!isExecutor) return Component.text("[" + executor.getName() + "]: ", executorPrefixColor).append(main);
             else return main;
         }, localization);
     }
