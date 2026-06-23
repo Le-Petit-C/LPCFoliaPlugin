@@ -38,8 +38,12 @@ public final class RuleManager {
         this.file = new File(plugin.getDataFolder(), "rules.yml");
     }
 
-    private void sendFormattedMessage(Function<String, Component> componentWrapper, CommandSender sender, String key, Object... args) {
-        sender.sendMessage(componentWrapper.apply(localization.format(sender, key, args)));
+    private void sendFormattedMessage(Function<Component, Component> componentWrapper, CommandSender sender, String key, Object... args) {
+        sender.sendMessage(componentWrapper.apply(localization.formatComponent(sender, key, args)));
+    }
+
+    private void sendFormattedMessage(NamedTextColor color, CommandSender sender, String key, Object... args) {
+        sendFormattedMessage(component->component.color(color), sender, key, args);
     }
 
     private void sendMessage(CommandSender sender, String key) {
@@ -47,7 +51,7 @@ public final class RuleManager {
     }
 
     private void sendMismatchMessage(CommandSender sender, String mismatchedKey) {
-        sendFormattedMessage(plain->Component.text(plain, NamedTextColor.DARK_RED), sender, "rule-manager.rule-mismatch", mismatchedKey);
+        sendFormattedMessage(NamedTextColor.DARK_RED, sender, "rule-manager.rule-mismatch", mismatchedKey);
     }
 
     private Component generateRuleValueComponent(Rule rule, CommandSender sender, String value) {
@@ -55,10 +59,10 @@ public final class RuleManager {
             return Component.text(value, NamedTextColor.YELLOW, TextDecoration.UNDERLINED);
         else {
             return Component.text(value, NamedTextColor.GREEN)
-                .clickEvent(ClickEvent.suggestCommand("/lpc rule " + rule.getName() + " " + value))
-                .hoverEvent(HoverEvent.showText(Component.text(
-                    localization.format(sender, "rule-manager.hover-switch-to", value),
-                    NamedTextColor.GRAY)));
+                .clickEvent(ClickEvent.suggestCommand(String.format("/lpc rule %s %s", rule.getName(), value)))
+                .hoverEvent(HoverEvent.showText(
+                    localization.formatComponent(sender, "rule-manager.hover-switch-to", value)
+                        .color(NamedTextColor.GRAY)));
         }
     }
 
@@ -80,7 +84,7 @@ public final class RuleManager {
                                 localization, NamedTextColor.GRAY);
                             save();
                         }
-                        else sendFormattedMessage(plain->Component.text(plain, NamedTextColor.DARK_RED), sender, "rule-manager.default-set-failed", rule.getName(), rule.getStringValue());
+                        else sendFormattedMessage(NamedTextColor.DARK_RED, sender, "rule-manager.default-set-failed", rule.getName(), rule.getStringValue());
                     }
                     else sendMismatchMessage(sender, subArgs[1]);
                 }
@@ -107,19 +111,19 @@ public final class RuleManager {
                     if(subArgs.length == 1) {
                         sender.sendMessage(Component.text(rule.getName(), NamedTextColor.WHITE, TextDecoration.BOLD));
                         sendMessage(sender, "rule." + rule.getName());
-                        sendFormattedMessage(plain->Component.text(plain, NamedTextColor.WHITE), sender, "rule-manager.rule-current-value", rule.getStringValue());
+                        sendFormattedMessage(NamedTextColor.WHITE, sender, "rule-manager.rule-current-value", rule.getStringValue());
                         String ruleServerDefaultValue = rule.getServerDefaultStringValue();
                         if(ruleServerDefaultValue != null) {
                             sender.sendMessage(
-                                Component.text(localization.get(sender, "rule-manager.rule-server-default-value"), NamedTextColor.WHITE)
+                                localization.getComponent(sender, "rule-manager.rule-server-default-value").color(NamedTextColor.WHITE)
                                     .append(generateRuleValueComponent(rule, sender, ruleServerDefaultValue))
                             );
                         }
                         sender.sendMessage(
-                            Component.text(localization.get(sender, "rule-manager.rule-plugin-default-value"), NamedTextColor.WHITE)
+                            localization.getComponent(sender, "rule-manager.rule-plugin-default-value").color(NamedTextColor.WHITE)
                                 .append(generateRuleValueComponent(rule, sender, rule.getPluginDefaultStringValue()))
                         );
-                        Component valuesComponent = Component.text(localization.get(sender, "rule-manager.rule-suggested-values"), NamedTextColor.WHITE);
+                        Component valuesComponent = localization.getComponent(sender, "rule-manager.rule-suggested-values").color(NamedTextColor.WHITE);
                         valuesComponent = valuesComponent.append(Component.text("[ ", NamedTextColor.AQUA));
                         boolean isFirst = true;
                         for(String suggestedValue : rule.suggestedValues()) {
@@ -133,17 +137,17 @@ public final class RuleManager {
                     else if(subArgs.length == 2) {
                         if (rule.setValueFromString(subArgs[1])) {
                             MessageUtils.broadcastEx(plugin, sender, (localization, locale, isExecutor)->{
-                                Component body = localization.formatComponent(locale, "rule-manager.rule-current-value", rule.getName(), rule.getStringValue());
+                                Component body = localization.formatComponent(locale, "rule-manager.value-set", rule.getName(), rule.getStringValue());
                                 if(isExecutor) return body.appendSpace().append(
-                                    Component.text(localization.get(sender, "rule-manager.change-permanently"), NamedTextColor.AQUA)
-                                    .clickEvent(ClickEvent.suggestCommand("/lpc rule setDefault " + rule.getName() + " " + rule.getStringValue()))
-                                    .hoverEvent(HoverEvent.showText(Component.text(localization.get(sender, "rule-manager.change-permanently-hover"))))
+                                    localization.getComponent(sender, "rule-manager.change-permanently").color(NamedTextColor.AQUA)
+                                    .clickEvent(ClickEvent.suggestCommand(String.format("/lpc rule setDefault %s %s", rule.getName(), rule.getStringValue())))
+                                    .hoverEvent(HoverEvent.showText(localization.getComponent(sender, "rule-manager.change-permanently-hover")))
                                 );
                                 else return body.color(NamedTextColor.GRAY);
                                 },
                                 localization, NamedTextColor.GRAY);
                         }
-                        else sendFormattedMessage(plain->Component.text(plain, NamedTextColor.DARK_RED), sender, "rule-manager.value-set-failed", rule.getName(), rule.getStringValue());
+                        else sendFormattedMessage(NamedTextColor.DARK_RED, sender, "rule-manager.value-set-failed", rule.getName(), rule.getStringValue());
                     }
                     else sendMessage(sender, "rule-manager.command-usage");
                 }
@@ -198,7 +202,7 @@ public final class RuleManager {
         } catch (IOException e) {
             MessageUtils.broadcast(plugin, null,
                 (localization, locale, _)->
-                    Component.text(localization.get(locale, "rule-manager.fail-save") + ": " + e.getMessage(), NamedTextColor.DARK_RED),
+                    localization.formatComponent(locale, "rule-manager.fail-save", e.getMessage()).color(NamedTextColor.DARK_RED),
                 localization);
         }
     }

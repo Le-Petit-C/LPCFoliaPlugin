@@ -12,7 +12,7 @@ plugin:
   no-permission: "你没有权限使用此命令。"
 rule-manager:
   load-mismatch: "未找到匹配\"%s\"的规则，可能是当前插件版本较旧，或者此规则已失效\n跳过此规则加载但保留此规则配置"
-  fail-save: "保存rule.yml失败"
+  fail-save: "保存rule.yml失败: %s"
   current-modified-title: "目前修改的规则选项："
   command-usage: "指令用法:\n\"/lpc rule <rule> <value>\" --设置规则的值\n\"/lpc rule setDefault <rule> <value>\" --设置规则的默认值\n\"/lpc rule removeDefault <rule>\" --移除规则的默认设置"
   command-usage-set-default: "指令用法:/lpc rule setDefault <rule> <value>"
